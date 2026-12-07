@@ -460,6 +460,8 @@
   .gateopen .ico{ width:64px; height:64px; margin:0 auto 14px; border-radius:16px; background: var(--card); border:1px solid rgba(53,208,255,0.4);
     display:flex; align-items:center; justify-content:center; color: var(--cyan); box-shadow:0 0 24px rgba(53,208,255,0.18); }
   .gatenote{ min-height:18px; margin:8px 0 0; color: var(--red); font-size:13px; font-weight:700; }
+  .gatenote.soft{ color: var(--cyan); }
+  .gate .lead .gatewho{ color:#fff; font-weight:800; }
   /* Quick Tips: a small pill under the 1-to-N scale, above the first game. */
   .tiprow{ display:flex; align-items:center; margin: 0 0 12px; }
   /* 4.5.0 Smart Shuffle: left of the row, Quick Tips on the right */
@@ -3500,6 +3502,7 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
       <h2>What’s new</h2>
     </div>
     <div class="changelog">
+      <div class="cl"><b>4.11.28</b> Season Standings: the same name on two phones is now one row. New players whose name is already in the pool get an “Is this you?” check.</div>
       <div class="cl"><b>4.11.27</b> iPhone: the tab bar no longer bounces at the top or bottom of the page; the stuck-bar fix only steps in when the page is still.</div>
       <div class="cl"><b>4.11.26</b> iPhone: works around Apple’s iOS 26 bug that leaves the tab bar floating mid-screen after the keyboard closes — the bar now follows the real bottom of the screen.</div>
       <div class="cl"><b>4.11.25</b> iPhone: stronger fix for the tab bar getting stuck mid-screen — the app now checks and snaps it back to the bottom on its own.</div>
@@ -3970,7 +3973,7 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
     ]
   };
   const MAX_WEEK = 18;
-  const APP_VERSION = '4.11.27';
+  const APP_VERSION = '4.11.28';
   const APP_BUILT = 'Nov 24, 2026';
   const DEMO_KEY = 'pickem-demo';
   let demoResults = {};   // simulated wins/losses — display only, never persisted
@@ -8554,6 +8557,20 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
     return !!(list && list.indexOf(name) !== -1);
   }
 
+  /* 4.11.28: one name, one row. The same person on two phones (or after a
+     reinstall) gets a second player id, so Season Standings and the new-player
+     "Is this you?" check match people by name instead: caps, spaces, dots and
+     emoji don't count ("jake", "Jake ", "Jake 🏈" are all Jake). Built with
+     new RegExp so an older phone without \p{L} support just falls back. */
+  function nameKey(s){
+    const raw = String(s || '').toLowerCase();
+    let k;
+    try{ k = raw.replace(new RegExp('[^\\p{L}\\p{N}]+', 'gu'), ' '); }
+    catch(e){ k = raw.replace(/[^a-z0-9\u00c0-\u024f]+/g, ' '); }
+    k = k.trim().replace(/\s+/g, ' ');
+    return k || raw.trim();
+  }
+
   function entriesToRows(data){
     const rows = [];
     Object.keys(data || {}).forEach(function(id){
@@ -8685,20 +8702,38 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
     }
 
     // One row per player, one column per week that has any scores.
-    const byPlayer = {};
+    const byId = {};
     seasonWeeks.forEach(function(wk){
       wk.rows.forEach(function(r){
         // Same rule as the weekly board: an unlocked sheet isn't in the pool.
         if(r.locked === false || isHiddenSheet(wk.week, r.name)) return;
-        if(!byPlayer[r.id]) byPlayer[r.id] = { id: r.id, name: r.name, total: 0, wk: {} };
-        byPlayer[r.id].name = r.name;          // latest name they used wins
-        byPlayer[r.id].wk[wk.week] = r.points;
-        byPlayer[r.id].total += r.points;
+        if(!byId[r.id]) byId[r.id] = { id: r.id, name: r.name, last: 0, wk: {} };
+        byId[r.id].name = r.name;          // latest name they used wins
+        byId[r.id].last = wk.week;
+        byId[r.id].wk[wk.week] = r.points;
       });
     });
 
+    /* 4.11.28: ids that end up with the same name are one player (see nameKey).
+       Each id goes by its newest name, so an admin rename moves it. If two of
+       them locked the same week, only one sheet counts: the higher score. */
     const me = player();
-    const players = Object.keys(byPlayer).map(function(k){ return byPlayer[k]; });
+    const byName = {};
+    Object.keys(byId).forEach(function(id){
+      const p = byId[id];
+      const k = nameKey(p.name);
+      const g = byName[k] || (byName[k] = { name: p.name, last: p.last, me: false, total: 0, wk: {} });
+      if(p.last > g.last){ g.name = p.name; g.last = p.last; }
+      if(id === me.id) g.me = true;
+      Object.keys(p.wk).forEach(function(w){
+        if(typeof g.wk[w] !== 'number' || p.wk[w] > g.wk[w]) g.wk[w] = p.wk[w];
+      });
+    });
+    const players = Object.keys(byName).map(function(k){
+      const g = byName[k];
+      g.total = Object.keys(g.wk).reduce(function(sum, w){ return sum + g.wk[w]; }, 0);
+      return g;
+    });
     players.sort(function(a,b){ return b.total - a.total; });
 
     let head = '<tr><th class="sname">Player</th><th class="stot">TOT</th>';
@@ -8713,7 +8748,7 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
         const cls = 'swk' + (typeof v !== 'number' ? ' blank' : (wk.live ? ' live' : ''));
         tds += '<td class="' + cls + '">' + (typeof v === 'number' ? v : '\u2013') + '</td>';
       });
-      return '<tr class="strow' + (p.id === me.id ? ' me' : '') + '">' + tds + '</tr>';
+      return '<tr class="strow' + (p.me ? ' me' : '') + '">' + tds + '</tr>';
     }).join('');
 
     box.innerHTML =
@@ -14126,14 +14161,86 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
       '<div class="confirmrow" style="margin-top:auto"><button class="confirmyes" type="button" data-g="submit">Submit</button></div>';
     setTimeout(function(){ try{ document.getElementById('gateName').focus(); }catch(e){} }, 60);
   }
+  /* 4.11.28: a name that's already in the pool asks "Is this you?" first.
+     Continue keeps this phone on its own player id (two phones sharing one
+     id would knock each other's locked sheets off the board) but uses the
+     exact name already in the pool, so Season Standings joins them into one
+     row. "Someone else" goes back to add a last initial so two different
+     people never share a row. Reads the same pool data Season Standings does;
+     if that can't be reached in 5 seconds the name just saves as before. */
+  let gateBusy = false;
+  let gateYou = '';
+  function poolNames(done){
+    let finished = false;
+    const finish = function(map){ if(finished) return; finished = true; done(map); };
+    setTimeout(function(){ finish(null); }, 5000);
+    if(typeof fetch !== 'function'){ finish(null); return; }
+    fetch(DB_URL + '/pickem.json')
+      .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(all){
+        const newest = {};                 // id -> { name, week }
+        Object.keys(all || {}).forEach(function(key){
+          const w = parseInt(String(key).replace(/^w/, ''), 10);
+          if(!(w >= 1 && w <= MAX_WEEK)) return;
+          const data = all[key] || {};
+          Object.keys(data).forEach(function(id){
+            const e = data[id];
+            if(!e || !e.name || e.locked === false || isHiddenSheet(w, e.name)) return;
+            if(!newest[id] || w >= newest[id].week) newest[id] = { name: String(e.name), week: w };
+          });
+        });
+        const map = {};                    // nameKey -> { name, week }
+        Object.keys(newest).forEach(function(id){
+          const n = newest[id], k = nameKey(n.name);
+          if(!map[k] || n.week > map[k].week) map[k] = n;
+        });
+        finish(map);
+      })
+      .catch(function(){ finish(null); });
+  }
   function gateSubmit(){
+    if(gateBusy) return;
     const input = document.getElementById('gateName');
     const v = String((input && input.value) || '').trim().slice(0, 14);
     if(!v){ document.getElementById('gateNote').textContent = 'Enter the name on your paper sheet.'; return; }
+    gateBusy = true;
+    const btn = gateIn.querySelector('[data-g="submit"]');
+    if(btn){ btn.disabled = true; btn.textContent = 'Checking\u2026'; }
+    poolNames(function(map){
+      gateBusy = false;
+      if(!gateOpen() || !document.getElementById('gateName')) return;
+      if(btn){ btn.disabled = false; btn.textContent = 'Submit'; }
+      const hit = map && map[nameKey(v)];
+      if(hit) gateIsYou(hit.name.slice(0, 14));
+      else gateSave(v, true);
+    });
+  }
+  function gateIsYou(name){
+    gateYou = name;
+    gateIn.innerHTML = gateDots(true) +
+      '<span class="kicker">WELCOME TO THE POOL</span><h1>Is this you?</h1>' +
+      '<p class="lead"><b class="gatewho">' + esc(name) + '</b> is already in the pool.</p>' +
+      '<div class="confirmrow" style="margin-top:auto">' +
+        '<button class="confirmyes" type="button" data-g="me">Continue as ' + esc(name) + '</button>' +
+        '<button class="confirmcancel" type="button" data-g="notme">No, I\u2019m someone else</button>' +
+      '</div>';
+  }
+  function gateNotMe(){
+    const other = gateYou;
+    gateName();
+    const input = document.getElementById('gateName');
+    if(input){ input.value = other.slice(0, 13) + ' '; }
+    const note = document.getElementById('gateNote');
+    if(note){
+      note.className = 'gatenote soft';
+      note.textContent = 'Add your last initial so you\u2019re not mixed up with ' + other + '.';
+    }
+  }
+  function gateSave(v, isNew){
     const me = player();
     me.name = v;
     put(PLAYER_KEY, me);
-    put(WELCOME_KEY, { pending: true });
+    if(isNew) put(WELCOME_KEY, { pending: true });   // returning players skip the chat welcome
     gate.hidden = true;
     gateIn.innerHTML = '';
     const sv = document.getElementById('setNameVal');
@@ -14149,6 +14256,8 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
     if(g === 'browser') gateName();
     else if(g === 'added') gateOpenIcon();
     else if(g === 'submit') gateSubmit();
+    else if(g === 'me') gateSave(gateYou, false);
+    else if(g === 'notme') gateNotMe();
     else if(g === 'add'){
       // Chrome's install box has to open inside the tap.
       if(!installEvent){ gateHome(true); return; }
