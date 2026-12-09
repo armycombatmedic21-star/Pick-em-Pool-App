@@ -3477,17 +3477,6 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
   </div>
 </div>
 
-<div class="overlay" id="actOverlay">
-  <div class="sheet acsheet" role="dialog" aria-label="Activity log">
-    <div class="sheettop">
-      <button class="backbtn" id="actBack">‹ Back</button>
-      <h2>Activity log</h2>
-    </div>
-    <div id="actBody"></div>
-    <button class="closebtn" id="actClose">Done</button>
-  </div>
-</div>
-
 <div class="overlay" id="slotOverlay">
   <div class="sheet">
     <div class="sheettop">
@@ -3577,6 +3566,17 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
   </div>
 </div>
 
+<div class="overlay" id="actOverlay">
+  <div class="sheet acsheet" role="dialog" aria-label="Activity log">
+    <div class="sheettop">
+      <button class="backbtn" id="actBack">‹ Back</button>
+      <h2>Activity log</h2>
+    </div>
+    <div id="actBody"></div>
+    <button class="closebtn" id="actClose">Done</button>
+  </div>
+</div>
+
 <div class="overlay" id="whatsNewOverlay">
   <div class="sheet" role="dialog" aria-label="What’s new">
     <div class="sheettop">
@@ -3584,6 +3584,7 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
       <h2>What’s new</h2>
     </div>
     <div class="changelog">
+      <div class="cl"><b>4.12.1</b> Behind the scenes: small fix.</div>
       <div class="cl"><b>4.12.0</b> Behind the scenes: small improvements.</div>
       <div class="cl"><b>4.11.29</b> Analysis: with one game left, “It comes down to …” shows your chance to win, your total and the likely winning total if that game goes your way, and if it doesn’t.</div>
       <div class="cl"><b>4.11.28</b> Season Standings: the same name on two phones is now one row. New players whose name is already in the pool get an “Is this you?” check.</div>
@@ -4057,7 +4058,7 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
     ]
   };
   const MAX_WEEK = 18;
-  const APP_VERSION = '4.12.0';
+  const APP_VERSION = '4.12.1';
   const APP_BUILT = 'Dec 8, 2026';
   const DEMO_KEY = 'pickem-demo';
   let demoResults = {};   // simulated wins/losses — display only, never persisted
