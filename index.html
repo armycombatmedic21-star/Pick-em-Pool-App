@@ -3208,12 +3208,12 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
 
   /* 4.12.0 (Wes, Dec 8): Admin Panel → Activity log. Prefix ac*. Same design as the Game Tracker's (FGT v1.38.0), in Pick'em cyan. */
   .acsheet .sheettop{ margin-bottom:12px; }
-  .acsum{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 0 10px; }
+  .acsum{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:0 0 10px; }
   .actile{ border:1px solid var(--hair2); border-radius:14px; padding:10px 6px 9px; text-align:center;
     background: radial-gradient(90% 90% at 50% 0, rgba(53,208,255,0.10), transparent 70%), var(--card); box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
-  .actile b{ display:block; font-size:22px; font-weight:800; line-height:1.1; color:#fff; }
+  .actile b{ display:block; font-size:20px; font-weight:800; line-height:1.1; color:#fff; white-space:nowrap; }
   .actile b small{ font-size:13px; color: var(--muted); font-weight:700; }
-  .actile span{ display:block; margin-top:3px; font-size:9.5px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase; color: var(--muted); white-space:nowrap; }
+  .actile span{ display:block; margin-top:3px; font-size:8.5px; font-weight:800; letter-spacing:0.3px; text-transform:uppercase; color: var(--muted); line-height:1.25; }
   .acnote{ margin:0 2px 12px; font-size:12.5px; line-height:1.4; color: var(--muted); }
   .acnote b{ color: var(--text); font-weight:700; }
   .acerr{ margin:0 2px 12px; font-size:13px; font-weight:700; color: var(--red); }
@@ -3243,8 +3243,12 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
   .aclap{ display:inline-flex; align-items:center; gap:3px; margin-left:6px; padding:0 5px; height:16px; border-radius:5px; font-size:11px; font-weight:800; color:#bfefff;
     background: rgba(53,208,255,0.12); box-shadow: inset 0 0 0 1px rgba(53,208,255,0.35); vertical-align:1px; }
   .aclap svg{ width:12px; height:12px; stroke: currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .acsn{ grid-column:2 / span 2; display:flex; align-items:flex-start; gap:6px; min-width:0; font-size:12px; line-height:1.35; color: var(--muted); }
+  .acsn svg{ flex:none; width:15px; height:15px; margin-top:0; stroke: var(--gold); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .acsn b{ color:#ffe7a3; font-weight:800; }
+  .acsn em{ font-style:normal; color: var(--red); font-weight:800; }
   .acfoot{ margin:12px 4px 4px; font-size:11.5px; line-height:1.45; color: var(--faint); }
-  @media (max-width:370px){ .acrow{ column-gap:8px; padding:10px; } .acnm b{ font-size:14px; } .acwhen{ font-size:11.5px; } .acst{ font-size:11.5px; } .actile b{ font-size:19px; } }
+  @media (max-width:370px){ .acrow{ column-gap:8px; padding:10px; } .acnm b{ font-size:14px; } .acwhen{ font-size:11.5px; } .acst{ font-size:11.5px; } .actile b{ font-size:16px; } .acsum{ gap:5px; } }
 </style>
 </head>
 <body class="glass">
@@ -3584,6 +3588,7 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
       <h2>What’s new</h2>
     </div>
     <div class="changelog">
+      <div class="cl"><b>4.12.2</b> Behind the scenes: small improvements.</div>
       <div class="cl"><b>4.12.1</b> Behind the scenes: small fix.</div>
       <div class="cl"><b>4.12.0</b> Behind the scenes: small improvements.</div>
       <div class="cl"><b>4.11.29</b> Analysis: with one game left, “It comes down to …” shows your chance to win, your total and the likely winning total if that game goes your way, and if it doesn’t.</div>
@@ -4058,7 +4063,7 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
     ]
   };
   const MAX_WEEK = 18;
-  const APP_VERSION = '4.12.1';
+  const APP_VERSION = '4.12.2';
   const APP_BUILT = 'Dec 8, 2026';
   const DEMO_KEY = 'pickem-demo';
   let demoResults = {};   // simulated wins/losses — display only, never persisted
@@ -11027,7 +11032,8 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
      name saves its own line per day (Eastern) at /act/<YYYY-MM-DD>/<player id> =
      { nm: name, d: 1 = laptop/desktop, n: visits (opening the app, or coming back
      after 20+ min away), s: seconds open on screen, l: last seen (server time),
-     tb: seconds per tab (p Picks, l Live, s Sheet, c Chat, o other) }. Saved on
+     tb: seconds per tab (p Picks, l Live, s Sheet, c Chat, o other),
+     4.12.2: sp Snap photos sent, sk Snaps that set picks, sf Snaps that failed, sl last Snap photo time }. Saved on
      each new visit, every 2 min while open, and when the app is put away. Firebase
      rules entry "act" (Dec 8). The page groups the same name on two phones (nameKey). */
   const ACT_KEY = 'pickem-act', ACT_GAP = 20 * 60000;
@@ -11057,11 +11063,15 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
     ACT.lw = now; put(ACT_KEY, ACT);
     const tb = {}; Object.keys(ACT.tb).forEach(function(k){ tb[k] = Math.min(86400, Math.round(ACT.tb[k])); });
     const body = { nm: String(me.name).slice(0, 40), d: ACT_LAPTOP, n: Math.min(499, ACT.n), s: Math.min(86400, Math.round(ACT.s)), l: { '.sv': 'timestamp' }, tb: tb };
+    ['sp', 'sk', 'sf'].forEach(function(k){ if(ACT[k]) body[k] = Math.min(499, ACT[k]); }); if(ACT.sl) body.sl = Math.round(ACT.sl);
     try{
       fetch(DB_URL + '/act/' + ACT.day + '/' + ACT.key + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: !!flush })
         .then(function(r){ ACTV.err = r.ok ? '' : 'error ' + r.status; if(!r.ok) ACT.lw = 0; })
         .catch(function(){ ACTV.err = 'offline'; ACT.lw = 0; });
     }catch(e){}
+  }
+  function actSnap(k){   // 4.12.2: 'p' photo sent, 'k' picks set from Snap, 'f' Snap failed
+    try{ actTick(false); if(!ACT.n) return; ACT['s' + k] = (ACT['s' + k] || 0) + 1; if(k === 'p') ACT.sl = actNow(); put(ACT_KEY, ACT); actTick(true); }catch(e){}
   }
   setInterval(function(){ if(!document.hidden) actTick(false); }, 15000);
   document.addEventListener('visibilitychange', function(){ actTick(document.hidden); });
@@ -11076,14 +11086,16 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
   function actAgg(data, names, today){
     const days7 = []; for(let k = 6; k >= 0; k--) days7.push(actDayAdd(today, -k));
     const A = {};
-    const row = function(nm){ const k = nameKey(nm); if(!k) return null; if(!A[k]) A[k] = { k: k, name: String(nm).trim(), last: 0, n7: 0, s7: 0, lap7: 0, ph: {}, lp: {}, tb: {}, days: {} }; return A[k]; };
+    const row = function(nm){ const k = nameKey(nm); if(!k) return null; if(!A[k]) A[k] = { k: k, name: String(nm).trim(), last: 0, n7: 0, s7: 0, lap7: 0, ph: {}, lp: {}, tb: {}, days: {}, sp: 0, sk: 0, sf: 0, sl: 0 }; return A[k]; };
     (names || []).forEach(function(nm){ row(nm); });
     let first = '';
     Object.keys(data || {}).sort().forEach(function(day){
       const nodes = data[day] || {}; if(!first) first = day;
       Object.keys(nodes).forEach(function(id){ const x = nodes[id]; if(!x || typeof x !== 'object' || !x.nm) return; const a = row(x.nm); if(!a) return;
         if(typeof x.l === 'number' && x.l > a.last){ a.last = x.l; a.name = String(x.nm).trim(); }
+        if(typeof x.sl === 'number' && x.sl > a.sl) a.sl = x.sl;
         if(days7.indexOf(day) < 0) return;
+        a.sp += +x.sp || 0; a.sk += +x.sk || 0; a.sf += +x.sf || 0;
         const n = +x.n || 0; a.n7 += n; a.s7 += +x.s || 0; if(x.d === 1){ a.lap7 += n; a.lp[id] = 1; } else a.ph[id] = 1; a.days[day] = (a.days[day] || 0) + n;
         Object.keys(x.tb || {}).forEach(function(k){ a.tb[k] = (a.tb[k] || 0) + (+x.tb[k] || 0); }); });
     });
@@ -11105,7 +11117,8 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
     const vis = G.rows.reduce(function(t, a){ return t + a.n7; }, 0), sec = G.rows.reduce(function(t, a){ return t + a.s7; }, 0);
     const lbl = function(day){ return new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'narrow' }); };
     let h = '<div class="acsum"><div class="actile"><b>' + active + '<small> / ' + G.rows.length + '</small></b><span>On today</span></div>' +
-      '<div class="actile"><b>' + vis + '</b><span>Visits · 7 days</span></div><div class="actile"><b>' + esc(actDur(sec)) + '</b><span>Time · 7 days</span></div></div>';
+      '<div class="actile"><b>' + vis + '</b><span>Visits · 7 days</span></div><div class="actile"><b>' + esc(actDur(sec)) + '</b><span>Time · 7 days</span></div>' +
+      '<div class="actile"><b>' + G.rows.reduce(function(t, a){ return t + a.sp; }, 0) + '</b><span>Snaps · 7 days</span></div></div>';
     if(ACTV.err) h += '<p class="acerr">Couldn’t refresh (' + esc(ACTV.err) + '). Showing the last copy.</p>';
     if(!G.first || G.first > G.days7[0]){ const st = G.first || today;
       h += '<p class="acnote">Counting started <b>' + esc(actFmtDay(st)) + '</b>, so the 7-day numbers fill in through <b>' + esc(actFmtDay(actDayAdd(st, 6))) + '</b>.</p>'; }
@@ -11119,11 +11132,23 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
       const st = a.n7 ? '<b>' + a.n7 + (a.n7 === 1 ? ' time' : ' times') + '</b> · ' + esc(actDur(a.s7)) + (top && a.s7 >= 60 ? ' · mostly ' + esc(AC_TAB[top]) : '') + (a.lap7 ? '<span class="aclap" title="Visits on a laptop">' + AC_LAP + a.lap7 + '</span>' : '') : 'Not in the past 7 days';
       const ini = (a.name.match(/[A-Za-z0-9]/) || ['?'])[0].toUpperCase();
       h += '<div class="acrow' + (a.n7 ? '' : ' idle') + (a.k === myk ? ' me' : '') + '"><span class="acav">' + esc(ini) + '</span><span class="acnm"><b>' + esc(a.name) + '</b><small>' + esc(dev) + '</small></span>' + actWhen(a.last, today) +
-        '<span class="acln"><span class="acbars" aria-hidden="true">' + bars + '</span><span class="acst">' + st + '</span></span></div>';
+        '<span class="acln"><span class="acbars" aria-hidden="true">' + bars + '</span><span class="acst">' + st + '</span></span>' + actSnapLine(a, today) + '</div>';
     });
     if(!rows.length) h += '<div class="acrow idle"><span class="acnm"><b>No one yet</b></span></div>';
-    h += '</div><p class="acfoot">A visit = opening the app, or coming back after 20+ minutes away. Time = minutes the app was open on screen. The same name on two phones is one row. The laptop icon counts visits from a laptop or desktop (this includes Claude checking the app in your Chrome).</p>';
+    h += '</div><p class="acfoot">A visit = opening the app, or coming back after 20+ minutes away. Time = minutes the app was open on screen. The same name on two phones is one row. The laptop icon counts visits from a laptop or desktop (this includes Claude checking the app in your Chrome). Snap: each photo sent counts once; “set picks” = the picks from that Snap were put on the sheet; “failed” = the sheet couldn’t be read or the reader didn’t answer.</p>';
     return h;
+  }
+  const AC_CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>';
+  function actSnapLine(a, today){   // 4.12.2: Snap use, only for players who have ever used it since counting began
+    if(!a.sl && !a.sp) return '';
+    const parts = [];
+    parts.push(a.sp ? '<b>' + a.sp + (a.sp === 1 ? ' Snap' : ' Snaps') + '</b>' : 'No Snaps this week');
+    if(a.sk) parts.push(a.sk + ' set picks');
+    if(a.sf) parts.push('<em>' + a.sf + ' failed</em>');
+    let last = '';
+    if(a.sl){ const d = actDay(a.sl), diff = Math.round((new Date(today + 'T12:00:00Z') - new Date(d + 'T12:00:00Z')) / 86400000);
+      last = 'last ' + (diff <= 0 ? 'today' : diff === 1 ? 'yesterday' : esc(actFmtDay(d))) + ' ' + esc(new Date(a.sl).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' })); }
+    return '<span class="acsn">' + AC_CAM + '<span>' + parts.join(' · ') + (last ? ' · ' + last : '') + '</span></span>';
   }
   function actRender(){ const b = document.getElementById('actBody'); if(b) b.innerHTML = actView(); }
   function actLoad(){
@@ -12424,6 +12449,7 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
   function snapFail(job, msg, title, why){
     if(snapJob !== job || job.done) return;
     if(why !== false) snapLog(job, title || 'Couldn\u2019t Read Sheet', why || msg);
+    if(why !== false) actSnap('f');   // 4.12.2: Activity log
     job.done = true;
     clearTimeout(job.badTimer);
     clearTimeout(job.timer);
@@ -12442,6 +12468,7 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
     if(weekLocked){ snapClose(); return; }
     const job = { week: currentWeek, pid: player().id, sentAt: 0, games: snapGames(), picks: null, done: false, timer: null, upAt: Date.now() };
     snapJob = job;
+    actSnap('p');   // 4.12.2: Activity log
     snapSave(job);   // 4.6.3: saved before sending, so a close mid-send gets cleaned up
     const th = document.getElementById('snapThumb');
     try{ const u = URL.createObjectURL(file); th.dataset.url = u; th.src = u; }catch(e){}
@@ -12833,6 +12860,7 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
     if(!job || !job.picks || job.done) return;
     job.applied = true; job.done = true;
     snapJob = null;
+    actSnap('k');   // 4.12.2: Activity log
     snapForget();
     closeOverlay(snapOverlay);
     setTimeout(function(){
