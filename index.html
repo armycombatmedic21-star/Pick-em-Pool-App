@@ -3205,6 +3205,46 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
 @media (prefers-reduced-motion: reduce){
   .fx *, .fx, .gx-score *, .fx-pm, .lptag.pen, .lptag.xpl, .lptag.lpgo, .gx-dd .dnb.dngo, .gx-stat .beacon, .gx-stat .fuse::after, .gx-dd .ddl > .rzc{ animation:none !important; transition:none !important; }
 }
+
+  /* 4.12.0 (Wes, Dec 8): Admin Panel → Activity log. Prefix ac*. Same design as the Game Tracker's (FGT v1.38.0), in Pick'em cyan. */
+  .acsheet .sheettop{ margin-bottom:12px; }
+  .acsum{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 0 10px; }
+  .actile{ border:1px solid var(--hair2); border-radius:14px; padding:10px 6px 9px; text-align:center;
+    background: radial-gradient(90% 90% at 50% 0, rgba(53,208,255,0.10), transparent 70%), var(--card); box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
+  .actile b{ display:block; font-size:22px; font-weight:800; line-height:1.1; color:#fff; }
+  .actile b small{ font-size:13px; color: var(--muted); font-weight:700; }
+  .actile span{ display:block; margin-top:3px; font-size:9.5px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase; color: var(--muted); white-space:nowrap; }
+  .acnote{ margin:0 2px 12px; font-size:12.5px; line-height:1.4; color: var(--muted); }
+  .acnote b{ color: var(--text); font-weight:700; }
+  .acerr{ margin:0 2px 12px; font-size:13px; font-weight:700; color: var(--red); }
+  .achd{ display:flex; justify-content:space-between; align-items:flex-end; gap:10px; margin:4px 13px 6px 57px; font-size:10px; font-weight:800; letter-spacing:0.9px; text-transform:uppercase; color: var(--faint); }
+  .achd .acdl{ display:grid; grid-template-columns:repeat(7,9px); gap:3px; letter-spacing:0; text-align:center; font-size:8.5px; }
+  .aclist{ border:1px solid var(--hair2); border-radius:16px; overflow:hidden; background: var(--card); }
+  .acrow{ display:grid; grid-template-columns:34px minmax(0,1fr) auto; column-gap:10px; row-gap:5px; align-items:center; padding:11px 12px; border-top:1px solid var(--hair); }
+  .acrow:first-child{ border-top:none; }
+  .acrow.idle{ opacity:0.55; }
+  .acav{ grid-row:1 / span 2; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; color:#dff6ff;
+    background: radial-gradient(80% 80% at 50% 20%, rgba(53,208,255,0.28), rgba(53,208,255,0.06)); box-shadow: inset 0 0 0 1px rgba(53,208,255,0.45), 0 0 10px rgba(53,208,255,0.15); }
+  .acrow.me .acav{ background: radial-gradient(80% 80% at 50% 20%, rgba(244,196,61,0.32), rgba(244,196,61,0.06)); box-shadow: inset 0 0 0 1px rgba(244,196,61,0.55); color:#fff4cf; }
+  .acnm{ min-width:0; }
+  .acnm b{ display:block; font-size:15px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .acnm small{ display:block; font-size:12px; color: var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .acwhen{ text-align:right; font-size:12.5px; font-weight:700; color: var(--text); white-space:nowrap; }
+  .acwhen em{ display:block; font-style:normal; font-size:11.5px; font-weight:800; color: var(--muted); }
+  .acwhen em.t{ color: var(--green); }
+  .acwhen em.y{ color:#8fe3ff; }
+  .acln{ grid-column:2 / span 2; display:flex; align-items:flex-start; gap:10px; min-width:0; }
+  .acbars{ display:grid; grid-template-columns:repeat(7,9px); gap:3px; align-items:end; height:18px; flex:none; margin-top:-1px; }
+  .acbars i{ display:block; width:9px; border-radius:2px; background: linear-gradient(180deg, #9be8ff, var(--cyan)); box-shadow: 0 0 6px rgba(53,208,255,0.35); }
+  .acbars i.z{ height:3px !important; background: rgba(147,174,200,0.18); box-shadow:none; }
+  .acbars i.td{ background: linear-gradient(180deg, #9df0bf, var(--green)); box-shadow: 0 0 6px rgba(61,220,132,0.35); }
+  .acst{ min-width:0; font-size:12.5px; line-height:1.35; color: var(--muted); }
+  .acst b{ color:#fff; font-weight:800; }
+  .aclap{ display:inline-flex; align-items:center; gap:3px; margin-left:6px; padding:0 5px; height:16px; border-radius:5px; font-size:11px; font-weight:800; color:#bfefff;
+    background: rgba(53,208,255,0.12); box-shadow: inset 0 0 0 1px rgba(53,208,255,0.35); vertical-align:1px; }
+  .aclap svg{ width:12px; height:12px; stroke: currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .acfoot{ margin:12px 4px 4px; font-size:11.5px; line-height:1.45; color: var(--faint); }
+  @media (max-width:370px){ .acrow{ column-gap:8px; padding:10px; } .acnm b{ font-size:14px; } .acwhen{ font-size:11.5px; } .acst{ font-size:11.5px; } .actile b{ font-size:19px; } }
 </style>
 </head>
 <body class="glass">
@@ -3437,6 +3477,17 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
   </div>
 </div>
 
+<div class="overlay" id="actOverlay">
+  <div class="sheet acsheet" role="dialog" aria-label="Activity log">
+    <div class="sheettop">
+      <button class="backbtn" id="actBack">‹ Back</button>
+      <h2>Activity log</h2>
+    </div>
+    <div id="actBody"></div>
+    <button class="closebtn" id="actClose">Done</button>
+  </div>
+</div>
+
 <div class="overlay" id="slotOverlay">
   <div class="sheet">
     <div class="sheettop">
@@ -3463,6 +3514,13 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
         <span>Tap a name on the leaderboard to unlock or remove them from this week. Tap the × on a chat message to delete it. Only on this phone.</span>
       </span>
       <button class="devtoggle" id="adminToggle">Off</button>
+    </div>
+    <div class="devrow">
+      <span class="devlabel">
+        <b>Activity log</b>
+        <span>Who&rsquo;s using the app: when each player last opened it, and their visits and time over the past 7 days.</span>
+      </span>
+      <button class="devtoggle" id="actOpen" type="button">Open</button>
     </div>
     <div class="devrow">
       <span class="devlabel">
@@ -3526,6 +3584,7 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
       <h2>What’s new</h2>
     </div>
     <div class="changelog">
+      <div class="cl"><b>4.12.0</b> Behind the scenes: small improvements.</div>
       <div class="cl"><b>4.11.29</b> Analysis: with one game left, “It comes down to …” shows your chance to win, your total and the likely winning total if that game goes your way, and if it doesn’t.</div>
       <div class="cl"><b>4.11.28</b> Season Standings: the same name on two phones is now one row. New players whose name is already in the pool get an “Is this you?” check.</div>
       <div class="cl"><b>4.11.27</b> iPhone: the tab bar no longer bounces at the top or bottom of the page; the stuck-bar fix only steps in when the page is still.</div>
@@ -3998,8 +4057,8 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
     ]
   };
   const MAX_WEEK = 18;
-  const APP_VERSION = '4.11.29';
-  const APP_BUILT = 'Nov 24, 2026';
+  const APP_VERSION = '4.12.0';
+  const APP_BUILT = 'Dec 8, 2026';
   const DEMO_KEY = 'pickem-demo';
   let demoResults = {};   // simulated wins/losses — display only, never persisted
 
@@ -10962,6 +11021,129 @@ body.glass .lvsheet::before{ content:''; position:absolute; top:0; left:18px; ri
   let chatWeekLoaded = 0;
   let chatLastT = 0;
   let chatBusy = false;
+  /* ---------- 4.12.0 (Wes, Dec 8): Activity log (Admin Panel) ----------
+     Same idea as the Game Tracker's (FGT v1.38.0). Every phone or laptop with a
+     name saves its own line per day (Eastern) at /act/<YYYY-MM-DD>/<player id> =
+     { nm: name, d: 1 = laptop/desktop, n: visits (opening the app, or coming back
+     after 20+ min away), s: seconds open on screen, l: last seen (server time),
+     tb: seconds per tab (p Picks, l Live, s Sheet, c Chat, o other) }. Saved on
+     each new visit, every 2 min while open, and when the app is put away. Firebase
+     rules entry "act" (Dec 8). The page groups the same name on two phones (nameKey). */
+  const ACT_KEY = 'pickem-act', ACT_GAP = 20 * 60000;
+  const ACT_LAPTOP = (function(){ const u = navigator.userAgent || ''; if(/Mobi|Android|iPhone|iPad|iPod/i.test(u)) return 0; if(/Macintosh/.test(u) && navigator.maxTouchPoints > 1) return 0; return 1; })();
+  let ACT = getLocal(ACT_KEY) || {};
+  const ACTV = { data: null, names: null, err: '', busy: false };
+  function actDay(t){ return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }
+  function actNow(){ return Date.now() + serverSkew; }
+  function actTabKey(){
+    try{ if(chatOverlay && chatOverlay.classList.contains('show')) return 'c'; }catch(e){}
+    return currentTab === 'picks' ? 'p' : currentTab === 'live' ? 'l' : currentTab === 'sheet' ? 's' : currentTab === 'chat' ? 'c' : 'o';
+  }
+  function actTick(flush){
+    const me = player();
+    if(!me.name || typeof fetch !== 'function') return;
+    const now = actNow(), day = actDay(now), key = String(me.id).replace(/[^A-Za-z0-9]/g, '');
+    if(key.length < 4) return;
+    let dirty = false;
+    if(ACT.day !== day || ACT.key !== key){ ACT = { day: day, key: key, n: 0, s: 0, tb: {}, la: ACT.la || 0, lw: 0 }; }
+    if(!document.hidden){
+      if(!ACT.n || !ACT.la || now - ACT.la > ACT_GAP){ ACT.n++; dirty = true; }
+      else { const dt = Math.min(now - ACT.la, 30000) / 1000; if(dt > 0){ ACT.s += dt; const k = actTabKey(); ACT.tb[k] = (ACT.tb[k] || 0) + dt; } }
+      ACT.la = now;
+    }
+    put(ACT_KEY, ACT);
+    if(!ACT.n || !(dirty || flush || now - ACT.lw > 120000)) return;
+    ACT.lw = now; put(ACT_KEY, ACT);
+    const tb = {}; Object.keys(ACT.tb).forEach(function(k){ tb[k] = Math.min(86400, Math.round(ACT.tb[k])); });
+    const body = { nm: String(me.name).slice(0, 40), d: ACT_LAPTOP, n: Math.min(499, ACT.n), s: Math.min(86400, Math.round(ACT.s)), l: { '.sv': 'timestamp' }, tb: tb };
+    try{
+      fetch(DB_URL + '/act/' + ACT.day + '/' + ACT.key + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: !!flush })
+        .then(function(r){ ACTV.err = r.ok ? '' : 'error ' + r.status; if(!r.ok) ACT.lw = 0; })
+        .catch(function(){ ACTV.err = 'offline'; ACT.lw = 0; });
+    }catch(e){}
+  }
+  setInterval(function(){ if(!document.hidden) actTick(false); }, 15000);
+  document.addEventListener('visibilitychange', function(){ actTick(document.hidden); });
+  window.addEventListener('pagehide', function(){ actTick(true); });
+  setTimeout(function(){ actTick(false); }, 2500);
+  /* the page */
+  const AC_LAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2 19h20"/></svg>';
+  const AC_TAB = { p: 'Picks', l: 'Live', s: 'Sheet', c: 'Chat', o: 'other screens' };
+  function actDayAdd(day, k){ const d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); }
+  function actFmtDay(day){ return new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).replace(',', ''); }
+  function actDur(sec){ sec = Math.round(sec || 0); if(sec < 60) return sec > 0 ? '<1m' : '0m'; const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60); return h ? h + 'h ' + m + 'm' : m + 'm'; }
+  function actAgg(data, names, today){
+    const days7 = []; for(let k = 6; k >= 0; k--) days7.push(actDayAdd(today, -k));
+    const A = {};
+    const row = function(nm){ const k = nameKey(nm); if(!k) return null; if(!A[k]) A[k] = { k: k, name: String(nm).trim(), last: 0, n7: 0, s7: 0, lap7: 0, ph: {}, lp: {}, tb: {}, days: {} }; return A[k]; };
+    (names || []).forEach(function(nm){ row(nm); });
+    let first = '';
+    Object.keys(data || {}).sort().forEach(function(day){
+      const nodes = data[day] || {}; if(!first) first = day;
+      Object.keys(nodes).forEach(function(id){ const x = nodes[id]; if(!x || typeof x !== 'object' || !x.nm) return; const a = row(x.nm); if(!a) return;
+        if(typeof x.l === 'number' && x.l > a.last){ a.last = x.l; a.name = String(x.nm).trim(); }
+        if(days7.indexOf(day) < 0) return;
+        const n = +x.n || 0; a.n7 += n; a.s7 += +x.s || 0; if(x.d === 1){ a.lap7 += n; a.lp[id] = 1; } else a.ph[id] = 1; a.days[day] = (a.days[day] || 0) + n;
+        Object.keys(x.tb || {}).forEach(function(k){ a.tb[k] = (a.tb[k] || 0) + (+x.tb[k] || 0); }); });
+    });
+    return { rows: Object.keys(A).map(function(k){ return A[k]; }), days7: days7, first: first };
+  }
+  function actWhen(t, today){
+    if(!t) return '<span class="acwhen">No visits<em>since counting began</em></span>';
+    const d = new Date(t), day = actDay(t), diff = Math.round((new Date(today + 'T12:00:00Z') - new Date(day + 'T12:00:00Z')) / 86400000);
+    const tm = d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+    const rel = diff <= 0 ? '<em class="t">(today)</em>' : diff === 1 ? '<em class="y">(yesterday)</em>' : '<em>(' + diff + ' days ago)</em>';
+    return '<span class="acwhen">' + esc(actFmtDay(day)) + ' · ' + esc(tm) + rel + '</span>';
+  }
+  function actView(){
+    const today = actDay(actNow());
+    if(!ACTV.data) return ACTV.err ? '<p class="acerr">Couldn’t load the log (' + esc(ACTV.err) + '). It will try again in a minute.</p>' : '<p class="acnote">Loading…</p>';
+    const G = actAgg(ACTV.data, ACTV.names, today), myk = nameKey(player().name);
+    const rows = G.rows.slice().sort(function(a, b){ return (b.last - a.last) || (b.n7 - a.n7) || a.name.localeCompare(b.name); });
+    const active = G.rows.filter(function(a){ return a.last && actDay(a.last) === today; }).length;
+    const vis = G.rows.reduce(function(t, a){ return t + a.n7; }, 0), sec = G.rows.reduce(function(t, a){ return t + a.s7; }, 0);
+    const lbl = function(day){ return new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'narrow' }); };
+    let h = '<div class="acsum"><div class="actile"><b>' + active + '<small> / ' + G.rows.length + '</small></b><span>On today</span></div>' +
+      '<div class="actile"><b>' + vis + '</b><span>Visits · 7 days</span></div><div class="actile"><b>' + esc(actDur(sec)) + '</b><span>Time · 7 days</span></div></div>';
+    if(ACTV.err) h += '<p class="acerr">Couldn’t refresh (' + esc(ACTV.err) + '). Showing the last copy.</p>';
+    if(!G.first || G.first > G.days7[0]){ const st = G.first || today;
+      h += '<p class="acnote">Counting started <b>' + esc(actFmtDay(st)) + '</b>, so the 7-day numbers fill in through <b>' + esc(actFmtDay(actDayAdd(st, 6))) + '</b>.</p>'; }
+    h += '<div class="achd"><span class="acdl">' + G.days7.map(function(d){ return '<span>' + esc(lbl(d)) + '</span>'; }).join('') + '</span><span>Last used</span></div><div class="aclist">';
+    const mx = Math.max.apply(null, rows.map(function(a){ return Math.max.apply(null, G.days7.map(function(d){ return a.days[d] || 0; })); }).concat([1]));
+    rows.forEach(function(a){
+      const bars = G.days7.map(function(d){ const n = a.days[d] || 0; return '<i class="' + (n ? (d === today ? 'td' : '') : 'z') + '" style="height:' + (n ? Math.max(5, Math.round(18 * n / mx)) : 3) + 'px"></i>'; }).join('');
+      let top = '', tv = 0; Object.keys(a.tb).forEach(function(k){ if(a.tb[k] > tv){ tv = a.tb[k]; top = k; } });
+      const np = Object.keys(a.ph).length, nl = Object.keys(a.lp).length;
+      const dev = np || nl ? [np ? np + (np === 1 ? ' phone' : ' phones') : '', nl ? nl + (nl === 1 ? ' laptop' : ' laptops') : ''].filter(Boolean).join(' · ') : 'Pool player';
+      const st = a.n7 ? '<b>' + a.n7 + (a.n7 === 1 ? ' time' : ' times') + '</b> · ' + esc(actDur(a.s7)) + (top && a.s7 >= 60 ? ' · mostly ' + esc(AC_TAB[top]) : '') + (a.lap7 ? '<span class="aclap" title="Visits on a laptop">' + AC_LAP + a.lap7 + '</span>' : '') : 'Not in the past 7 days';
+      const ini = (a.name.match(/[A-Za-z0-9]/) || ['?'])[0].toUpperCase();
+      h += '<div class="acrow' + (a.n7 ? '' : ' idle') + (a.k === myk ? ' me' : '') + '"><span class="acav">' + esc(ini) + '</span><span class="acnm"><b>' + esc(a.name) + '</b><small>' + esc(dev) + '</small></span>' + actWhen(a.last, today) +
+        '<span class="acln"><span class="acbars" aria-hidden="true">' + bars + '</span><span class="acst">' + st + '</span></span></div>';
+    });
+    if(!rows.length) h += '<div class="acrow idle"><span class="acnm"><b>No one yet</b></span></div>';
+    h += '</div><p class="acfoot">A visit = opening the app, or coming back after 20+ minutes away. Time = minutes the app was open on screen. The same name on two phones is one row. The laptop icon counts visits from a laptop or desktop (this includes Claude checking the app in your Chrome).</p>';
+    return h;
+  }
+  function actRender(){ const b = document.getElementById('actBody'); if(b) b.innerHTML = actView(); }
+  function actLoad(){
+    if(ACTV.busy || typeof fetch !== 'function') return; ACTV.busy = true;
+    const start = actDay(actNow() - 29 * 86400000), q = '?orderBy=' + encodeURIComponent('"$key"') + '&startAt=' + encodeURIComponent('"' + start + '"');
+    Promise.all([
+      fetch(DB_URL + '/act.json' + q, { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('error ' + r.status); return r.json(); }),
+      ACTV.names ? Promise.resolve(null) : fetch(DB_URL + '/pickem.json', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    ]).then(function(res){
+      ACTV.data = res[0] && typeof res[0] === 'object' ? res[0] : {}; ACTV.err = '';
+      if(res[1] && typeof res[1] === 'object'){ const nm = []; Object.keys(res[1]).forEach(function(w){ entriesToRows(res[1][w]).forEach(function(r){ nm.push(r.name); }); }); ACTV.names = nm; }
+    }).catch(function(e){ ACTV.err = String(e && e.message || 'offline').replace(/^Error: /, ''); if(/Failed to fetch|NetworkError|Load failed/i.test(ACTV.err)) ACTV.err = 'offline'; })
+      .then(function(){ ACTV.busy = false; actRender(); });
+  }
+  const actOverlay = document.getElementById('actOverlay');
+  document.getElementById('actOpen').addEventListener('click', function(){ actTick(true); actRender(); openOverlay(actOverlay); setTimeout(actLoad, 300); });
+  document.getElementById('actBack').addEventListener('click', function(){ closeOverlay(actOverlay); });
+  document.getElementById('actClose').addEventListener('click', function(){ closeOverlay(actOverlay); });
+  actOverlay.addEventListener('click', function(e){ if(e.target === actOverlay) closeOverlay(actOverlay); });
+  setInterval(function(){ if(actOverlay.classList.contains('show') && !document.hidden) actLoad(); }, 60000);
+
   let chatTicks = 0;
 
   function chatWeek(){ return cachedCurrentWeek() || currentWeek; }
